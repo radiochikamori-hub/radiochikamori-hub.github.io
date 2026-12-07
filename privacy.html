@@ -38,6 +38,10 @@ footer a:hover { color: #0f172a; }
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   var lang = navigator.language.startsWith('ja') ? 'ja' : 'en';
+  // ?lang=en / ?lang=ja があれば、ブラウザの言語より優先する（ストアの英語の掲載用）
+  var m = /[?&]lang=(ja|en)\b/.exec(location.search);
+  if (m) { lang = m[1]; }
+  document.documentElement.lang = lang;
   document.body.className = 'lang-' + lang;
 });
 </script>
@@ -54,8 +58,8 @@ document.addEventListener('DOMContentLoaded', function() {
     <span class="en">Privacy Policy</span>
   </h1>
   <p class="updated">
-    <span class="ja">最終更新日: 2026年12月5日</span>
-    <span class="en">Last updated: December 5, 2026</span>
+    <span class="ja">最終更新日: 2026年12月7日</span>
+    <span class="en">Last updated: December 7, 2026</span>
   </p>
 
   <p>
@@ -111,7 +115,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <tr>
       <td><a href="#kowakaru"><span class="ja">コワカル</span><span class="en">Kowakaru</span></a></td>
       <td><span class="ja">インターネット、ネットワークの状態（Wi-Fiかどうかの確認）、広告 ID、トラッキングの許可（iPhone のみ）</span><span class="en">Internet, network state (to check whether you are on Wi-Fi), advertising ID, tracking permission (iPhone only)</span></td>
-      <td><span class="ja">読んだ話の記録などは端末内に保存し、記録そのものは集めません。アプリの改善などのため、使い方の情報（どの話を開いたか、当たったかなど）を Google アナリティクスで集計します（アプリの設定でオフにできます）。新しい話を受け取るために配信サーバー（GitHub Pages）に接続します。広告（Google AdMob）が広告 ID などを Google に送信します（下記「<a href="#kowakaru">コワカル</a>」の節）</span><span class="en">Reading progress and other records are stored on your device; we do not collect the records themselves. To improve the App and for related purposes, usage information (such as which stories you open and whether your answers are correct) is aggregated with Google Analytics (you can turn this off in the App's settings). The App connects to our distribution server (GitHub Pages) to receive new stories. Ads (Google AdMob) send information such as the advertising ID to Google (see the "<a href="#kowakaru">Kowakaru</a>" section below).</span></td>
+      <td><span class="ja">読んだ話の記録などは端末内に保存し、記録そのものは集めません。アプリの改善などのため、使い方の情報（どの話を開いたか、当たったかなど）を Google アナリティクスで集計します（アプリの設定でオフにできます）。新しい話を受け取るために配信サーバー（GitHub Pages）に接続します。広告（Google AdMob）が広告 ID などを Google に送信します（広告の入札では Unity Technologies にも送信されることがあります。下記「<a href="#kowakaru">コワカル</a>」の節）</span><span class="en">Reading progress and other records are stored on your device; we do not collect the records themselves. To improve the App and for related purposes, usage information (such as which stories you open and whether your answers are correct) is aggregated with Google Analytics (you can turn this off in the App's settings). The App connects to our distribution server (GitHub Pages) to receive new stories. Ads (Google AdMob) send information such as the advertising ID to Google (and, in ad bidding, may also send it to Unity Technologies; see the "<a href="#kowakaru">Kowakaru</a>" section below).</span></td>
     </tr>
     <tr>
       <td><a href="#appicon">AppIcon.ai</a></td>
@@ -176,8 +180,8 @@ document.addEventListener('DOMContentLoaded', function() {
     <span class="en">Kowakaru</span>
   </h2>
   <p>
-    <span class="ja">コワカル（Android・iPhone。Android は net.quietstudio.kowakaru、iPhone は App Store の「コワカル - 意味が分かると怖い話」。以下「本アプリ」）での情報の取り扱いは次のとおりです。</span>
-    <span class="en">This section describes how Kowakaru (Android and iPhone. Android: net.quietstudio.kowakaru; iPhone: "Kowakaru" on the App Store. The "App") handles information.</span>
+    <span class="ja">コワカル（Android・iPhone。Android は net.quietstudio.kowakaru。ストアの名前は、日本語では「コワカル - 意味が分かると怖い話」、英語では「Scary Stories: Kowakaru」。以下「本アプリ」）での情報の取り扱いは次のとおりです。</span>
+    <span class="en">This section describes how Kowakaru (Android and iPhone; Android package: net.quietstudio.kowakaru; store name in English: "Scary Stories: Kowakaru"; the "App") handles information.</span>
   </p>
 
   <p><strong><span class="ja">1. 端末内だけで保存する情報</span><span class="en">1. Information stored only on your device</span></strong></p>
@@ -192,7 +196,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <span class="en">The App shows ads served by Google AdMob, an ad service provided by Google LLC, including banner ads, interstitial ads and rewarded video ads. To show ads, the Google ad SDK built into the App sends the information listed in "<a href="#admob-common">About Advertising</a>" above (device identifiers such as the advertising ID, IP address, interactions, diagnostic information and device information) to Google. We do not receive this information. See "<a href="#admob-common">About Advertising</a>" for how to stop personalized ads.</span>
   </p>
   <p>
-    <span class="ja">iPhone 版では、広告の準備の前に「トラッキングの許可」を 1 回だけおたずねします。「許可」を選んだ場合に限り、Google Mobile Ads SDK が広告識別子（IDFA）を広告の配信と効果の測定に使います。「許可しない」を選んだ場合は広告識別子は使われず、端末や使い方に関する情報だけをもとにした広告が表示されます。どちらを選んでも、アプリの機能は変わりません。</span>
+    <span class="ja">iPhone 版では、広告の準備の前に「トラッキングの許可」を 1 回だけおたずねします。「許可」を選んだ場合に限り、Google Mobile Ads SDK が広告識別子（IDFA）を広告の配信と効果の測定に使います。「Appにトラッキングしないように要求」を選んだ場合は広告識別子は使われず、端末や使い方に関する情報だけをもとにした広告が表示されます。どちらを選んでも、アプリの機能は変わりません。</span>
     <span class="en">On iPhone, the App asks for tracking permission once before loading ads. If you choose "Allow", the Google Mobile Ads SDK uses the advertising identifier (IDFA) for ad delivery and performance measurement. If you choose "Ask App Not to Track", the advertising identifier is not used, and ads are shown based only on device and usage information. Your choice does not affect the App's functionality.</span>
   </p>
   <p>
@@ -216,9 +220,14 @@ document.addEventListener('DOMContentLoaded', function() {
       <th><span class="ja">利用目的</span><span class="en">Purpose</span></th>
     </tr>
     <tr>
-      <td><span class="ja">本アプリの中の操作の情報（どの話を開いたか、回答が当たったか・はずれたか〔何回目か〕、ヒントや答えを見たか、動画広告を最後まで見たか、正解までにかかった時間、新しい話を受け取ったか〔そのときの通信が Wi-Fi かどうか〕、解き終えた話の数のおおよその範囲など）</span><span class="en">How you use the App (such as which stories you open, whether each answer is correct or incorrect and which attempt it is, whether you view hints or answers, whether you watch video ads to the end, the time taken to answer correctly, whether you receive new stories and whether you were on Wi-Fi at the time, and the approximate range of the number of stories you have finished)</span></td>
+      <td><span class="ja">本アプリの中の操作の情報（どの話を開いたか、回答が当たったか・はずれたか〔何回目か〕、ヒントや答えを見たか、動画広告を最後まで見たか、全画面の広告を表示したか、正解までにかかった時間、新しい話を受け取ったか〔そのときの通信が Wi-Fi かどうか〕、解き終えた話の数のおおよその範囲など）</span><span class="en">How you use the App (such as which stories you open, whether each answer is correct or incorrect and which attempt it is, whether you view hints or answers, whether you watch video ads to the end, whether a full-screen ad was shown, the time taken to answer correctly, whether you receive new stories and whether you were on Wi-Fi at the time, and the approximate range of the number of stories you have finished)</span></td>
       <td>Google LLC</td>
       <td><span class="ja">ヒントや問題の難しさの調整など、本アプリの改善</span><span class="en">Improving the App, such as adjusting hints and the difficulty of puzzles</span></td>
+    </tr>
+    <tr>
+      <td><span class="ja">本アプリの表示の言語の設定（日本語か英語か）</span><span class="en">The language setting of the App (Japanese or English, whichever the App is displayed in)</span></td>
+      <td>Google LLC</td>
+      <td><span class="ja">言語ごとの利用状況の集計、本アプリの改善</span><span class="en">Aggregating usage by language and improving the App</span></td>
     </tr>
     <tr>
       <td><span class="ja">本アプリの起動・利用・更新の情報（初めて開いた日時、使った時間など）</span><span class="en">App launch, usage and update information (such as when you first opened the App and how long you use it)</span></td>
@@ -315,7 +324,25 @@ document.addEventListener('DOMContentLoaded', function() {
     <span class="en">We do not store information about the App's users on our servers. Information on your device can be deleted by uninstalling the App. Your reading history (stories read, answered correctly and answers viewed) can also be cleared using "Clear reading history" in the App. Received stories can also be deleted in Settings under "Downloaded stories" (your reading history is kept). Information sent to Google Analytics is handled according to the retention period described in 3 above. Clearing your reading history or turning off "Send usage data" does not delete information that has already been sent. If you uninstall and reinstall the App, a new device identifier for Google Analytics (app instance ID) is created. Other information sent to Google (by the ad SDK) is retained in accordance with Google's policies. Network information that reaches the distribution server is retained in accordance with the distribution provider's policies. You can delete or reset your advertising ID as described in "<a href="#admob-common">About Advertising</a>" above.</span>
   </p>
 
-  <p><strong><span class="ja">10. お問い合わせ</span><span class="en">10. Contact</span></strong></p>
+  <p id="kowakaru-choices"><strong><span class="ja">10. プライバシーの選択（米国などの地域）</span><span class="en">10. Your privacy choices (United States and other regions)</span></strong></p>
+  <p>
+    <span class="ja">当スタジオは、利用者の個人情報を売却しません。また、広告の事業者が本アプリを通じて集める情報を、当スタジオは受け取りません。米国の州の法などは、「売却」「共有」を広く定義しています。その定義では、本アプリに組み込まれた広告の仕組み（Google AdMob と、広告の入札での Unity Ads）が広告 ID や IP アドレスなどを集めて広告に使うことが、「共有」や「売却」に当たる場合があります。</span>
+    <span class="en">We do not sell your personal information, and we do not receive the information that ad providers collect through the App. Some laws, such as state privacy laws in the United States, define "sale" or "sharing" broadly. Under those definitions, the ad technology built into the App (Google AdMob and, in ad bidding, Unity Ads) may collect information such as the advertising ID and IP address and use it for advertising, and this may count as "sharing" or "sale".</span>
+  </p>
+  <p>
+    <span class="ja">次の方法で制限できます。(1) Android: 端末の設定で広告 ID を削除・リセットする（上の「<a href="#admob-common">広告について</a>」）。(2) iPhone: 「Appにトラッキングしないように要求」を選ぶ、または「設定」→「プライバシーとセキュリティ」→「トラッキング」で変える。(3) アプリの「設定」の「使い方のデータを送る」をオフにして、使い方の分析を止める。(4) <a href="mailto:info@quietstudio.net">info@quietstudio.net</a> にメールで問い合わせる。法で認められた、売却・共有のオプトアウト、情報の開示、削除、訂正の求めも、同じ宛先で受け付けます。当スタジオは利用者の情報をサーバーに保存しないため、削除できる情報は通常ありませんが、できることをお知らせします。</span>
+    <span class="en">You can limit this in the following ways: (1) on Android, delete or reset your advertising ID in your device settings (see "<a href="#admob-common">About Advertising</a>" above); (2) on iPhone, choose "Ask App Not to Track" or change the permission in Settings &gt; Privacy &amp; Security &gt; Tracking; (3) turn off "Send usage data" in the App's Settings to stop usage analytics; (4) email us at <a href="mailto:info@quietstudio.net">info@quietstudio.net</a> to ask about your choices. Where the law gives you the right to opt out of sale or sharing, to know, to delete or to correct information, you can contact us at the same address. We do not store information about you on our servers, so there is usually nothing for us to delete; we will tell you what we can do.</span>
+  </p>
+  <p>
+    <span class="ja">これらの選択を使ったことで、不利な扱いはしません。</span>
+    <span class="en">We do not discriminate against you for using these choices.</span>
+  </p>
+  <p id="kowakaru-canada">
+    <span class="ja"><strong>カナダ。</strong> カナダで本アプリを使う場合、当スタジオは、連邦の個人情報保護及び電子文書法（PIPEDA）と、ケベック州の方は州の民間部門の個人情報の法に沿って情報を扱います。この節に書いた情報は、暗号化された通信で、米国などにある事業者（Google LLC・Unity Technologies。分析と広告の配信）に送られ、その地で処理されることがあります。本アプリの個人情報の保護の責任者は <strong>Quiet Studio のオーナー（Owner, Quiet Studio）</strong> です。連絡先は <a href="mailto:info@quietstudio.net">info@quietstudio.net</a> です。苦情は、カナダのプライバシーコミッショナー事務所やケベック州の情報アクセス委員会にも申し出ることができます。</span>
+    <span class="en"><strong>Canada.</strong> If you use the App in Canada, we handle your information in line with the Personal Information Protection and Electronic Documents Act (PIPEDA) and, for residents of Quebec, Quebec's private-sector privacy law. The information described in this section is sent over encrypted connections to companies in the United States and other countries (Google LLC, Unity Technologies; analytics and ad delivery) and may be processed there. The person in charge of privacy for this App is the <strong>Owner, Quiet Studio</strong>. You can contact the person at <a href="mailto:info@quietstudio.net">info@quietstudio.net</a>. You can also contact the Office of the Privacy Commissioner of Canada, or the Commission d'accès à l'information du Québec, about a complaint.</span>
+  </p>
+
+  <p><strong><span class="ja">11. お問い合わせ</span><span class="en">11. Contact</span></strong></p>
   <p>
     <span class="ja">本アプリのプライバシーに関するお問い合わせ: <a href="mailto:info@quietstudio.net">info@quietstudio.net</a>（Quiet Studio）</span>
     <span class="en">For privacy inquiries about the App: <a href="mailto:info@quietstudio.net">info@quietstudio.net</a> (Quiet Studio)</span>
