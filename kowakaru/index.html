@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="コワカル — 読むとじわっと怖くなる「意味が分かると怖い話」。話の中のおかしな一文や挿絵の違和感を見つけてタップ。全130話・無料・Android・iPhone。">
+<meta name="description" content="コワカル — 読むとじわっと怖くなる「意味が分かると怖い話」。話の中のおかしな一文や挿絵の違和感を見つけてタップ。全145話・無料・Android・iPhone。英語にも対応。">
 <meta property="og:title" content="コワカル｜意味が分かると怖い話">
-<meta property="og:description" content="話の中のおかしな一文や挿絵の違和感を見つけてタップ。当てると、絵が変わる。全130話・無料。">
+<meta property="og:description" content="話の中のおかしな一文や挿絵の違和感を見つけてタップ。当てると、絵が変わる。全145話・無料。">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://quietstudio.net/kowakaru/">
 <meta property="og:image" content="https://quietstudio.net/icons/kowakaru.png">
 <link rel="canonical" href="https://quietstudio.net/kowakaru/">
@@ -82,6 +84,7 @@ nav {
 }
 .hero-icon { width: 72px; height: 72px; border-radius: 16px; margin-bottom: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.5); }
 .hero h1 { font-size: clamp(28px, 4.5vw, 40px); font-weight: 800; color: #ffffff; letter-spacing: -0.3px; margin-bottom: 6px; line-height: 1.3; }
+.hero-store-name { font-size: 13px; font-weight: 600; color: #c8b8c0; letter-spacing: 0.3px; margin: -2px 0 12px; }
 .hero-sub { font-size: 14px; color: #c8b8c0; margin-bottom: 24px; line-height: 1.8; }
 .hero-cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .hero-cta {
@@ -134,7 +137,7 @@ section { max-width: 640px; margin: 0 auto; padding: 52px 24px; }
 }
 .screenshots::-webkit-scrollbar { display: none; }
 .screenshots img {
-  flex-shrink: 0; width: 200px; border-radius: 12px;
+  flex-shrink: 0; width: 200px; height: auto; border-radius: 12px;
   box-shadow: 0 2px 12px rgba(0,0,0,0.3);
   scroll-snap-align: start;
 }
@@ -220,7 +223,12 @@ footer a:hover { color: #e2d8dc; }
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   var lang = navigator.language.startsWith('ja') ? 'ja' : 'en';
+  // ?lang=en / ?lang=ja があれば、ブラウザの言語より優先する（ストアの英語の掲載用）
+  var m = /[?&]lang=(ja|en)\b/.exec(location.search);
+  if (m) { lang = m[1]; }
+  document.documentElement.lang = lang;
   document.body.className = 'lang-' + lang;
+  if (lang === 'en') { document.title = 'Scary Stories: Kowakaru — Quiet Studio'; }
 
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function(entries) {
@@ -256,23 +264,32 @@ document.addEventListener('DOMContentLoaded', function() {
       <span class="ja">コワカル</span>
       <span class="en">Kowakaru</span>
     </h1>
+    <p class="hero-store-name en">Scary Stories: Kowakaru</p>
     <p class="hero-sub">
       <span class="ja">読むとじわっと怖くなる「意味が分かると怖い話」。<br>話の中のおかしな一文や、挿絵の違和感を見つけてタップ。<br>当てると、絵が変わる。<br>灯りのゆらぎ、雨、霧 — 挿絵が動きます。</span>
       <span class="en">Scary stories that creep up on you.<br>Find the odd sentence or the clue hidden in the illustration — tap it.<br>Get it right, and the picture changes.<br>Flickering lights, rain, fog — illustrations come alive.</span>
     </p>
     <div class="hero-cta-row">
-      <a href="https://play.google.com/store/apps/details?id=net.quietstudio.kowakaru&referrer=utm_source%3Dhomepage%26utm_medium%3Dweb%26utm_campaign%3Drelease110" class="hero-cta gplay" target="_blank" rel="noopener noreferrer">
+      <a href="https://play.google.com/store/apps/details?id=net.quietstudio.kowakaru&referrer=utm_source%3Dhomepage%26utm_medium%3Dweb%26utm_campaign%3Drelease110" class="hero-cta gplay ja" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-1.4l2.553 1.478a1 1 0 0 1 0 1.73l-2.553 1.478-2.507-2.507 2.507-2.18zM5.864 2.658L16.8 8.99l-2.302 2.302-8.635-8.635z"/></svg>
         <span>Google Play</span>
       </a>
-      <a href="https://apps.apple.com/jp/app/id6838242958" class="hero-cta appstore" target="_blank" rel="noopener noreferrer">
+      <a href="https://play.google.com/store/apps/details?id=net.quietstudio.kowakaru&referrer=utm_source%3Dhomepage%26utm_medium%3Dweb%26utm_campaign%3Drelease123_en" class="hero-cta gplay en" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-1.4l2.553 1.478a1 1 0 0 1 0 1.73l-2.553 1.478-2.507-2.507 2.507-2.18zM5.864 2.658L16.8 8.99l-2.302 2.302-8.635-8.635z"/></svg>
+        <span>Google Play</span>
+      </a>
+      <a href="https://apps.apple.com/jp/app/id6838242958" class="hero-cta appstore ja" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <span>App Store</span>
+      </a>
+      <a href="https://apps.apple.com/us/app/id6838242958" class="hero-cta appstore en" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
         <span>App Store</span>
       </a>
     </div>
     <span class="hero-free">
-      <span class="ja">無料 · 130話収録＋随時追加 · Android · iPhone</span>
-      <span class="en">Free · 130 stories + new stories delivered · Android · iPhone</span>
+      <span class="ja">無料 · 145話収録＋随時追加 · Android · iPhone</span>
+      <span class="en">Free · 100 stories · Android · iPhone · English &amp; Japanese</span>
     </span>
   </div>
 </div>
@@ -308,10 +325,14 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
 
   <div class="screenshots">
-    <img src="images/screenshot_01.png" alt="タイトル画面">
-    <img src="images/screenshot_03.png" alt="挿絵をタップ">
-    <img src="images/screenshot_04.png" alt="正解 — 絵が変わる">
-    <img src="images/screenshot_06.png" alt="全100話・5テーマ">
+    <img class="ja" src="images/shot_ja_01.png" alt="挿絵の違和感を探す話の画面" loading="lazy" width="1080" height="1920">
+    <img class="ja" src="images/shot_ja_03.png" alt="答えの画面 — 絵が変わる" loading="lazy" width="1080" height="1920">
+    <img class="ja" src="images/shot_ja_04.png" alt="話の一覧（ホーム）" loading="lazy" width="1080" height="1920">
+    <img class="ja" src="images/shot_ja_06.png" alt="タイトル画面" loading="lazy" width="1080" height="1920">
+    <img class="en" src="images/shot_en_01.png" alt="Story screen: spot what's wrong in the picture" loading="lazy" width="1080" height="1920">
+    <img class="en" src="images/shot_en_03.png" alt="Answer screen: the picture changes" loading="lazy" width="1080" height="1920">
+    <img class="en" src="images/shot_en_04.png" alt="Story list: 100 puzzles in 5 themes" loading="lazy" width="1080" height="1920">
+    <img class="en" src="images/shot_en_06.png" alt="Title screen" loading="lazy" width="1080" height="1920">
   </div>
 </section>
 
@@ -323,20 +344,24 @@ document.addEventListener('DOMContentLoaded', function() {
     <span class="ja">特徴</span>
     <span class="en">Features</span>
   </div>
-  <div class="version-badge">v1.2.0</div>
+  <div class="version-badge">v1.2.3</div>
   <div class="features">
     <div class="feature-card">
-      <div class="feature-title"><span class="feature-new">NEW</span><span class="ja">2段階のヒント</span><span class="en">Two-Step Hints</span></div>
+      <div class="feature-title"><span class="feature-new">NEW</span><span class="ja">英語に対応（v1.2.3）</span><span class="en">Now in English</span></div>
       <div class="feature-text">
-        <span class="ja">迷ったらヒントを2段階で。1段目は手がかりの一言、2段目は答えのある範囲だけを残して、ほかを薄く・暗くします。回答は1話2回まで。</span>
-        <span class="en">Stuck? Hints now come in two steps: first a short clue, then the answer area is narrowed down while the rest is dimmed. You get two answers per story.</span>
+        <span class="ja">設定で、表示の言語を日本語と英語から選べます。</span>
+        <span class="en">Scary stories with a twist, now in English. The app follows your device language, and you can switch between English and Japanese in Settings.</span>
       </div>
     </div>
+    <div class="feature-card ja">
+      <div class="feature-title"><span class="feature-new">NEW</span>第3集（15話）を追加・全145話</div>
+      <div class="feature-text">2026年12月8日、第3集（15話）を追加しました。アプリ内で受け取れます（Wi-Fi 接続時は自動）。全145話。</div>
+    </div>
     <div class="feature-card">
-      <div class="feature-title"><span class="feature-new">NEW</span><span class="ja">第2集 30話を追加</span><span class="en">Collection 2: 30 New Stories</span></div>
+      <div class="feature-title"><span class="ja">2段階のヒント</span><span class="en">Two-Step Hints</span></div>
       <div class="feature-text">
-        <span class="ja">2026年12月1日、第2集（30話）を追加しました。アプリ内で受け取れます（Wi-Fi 接続時は自動）。全130話。</span>
-        <span class="en">Collection 2 (30 new stories) was added on December 1, 2026. Receive it in the app (automatically on Wi-Fi). 130 stories in total.</span>
+        <span class="ja">迷ったらヒントを2段階で。1段目は手がかりの一言、2段目は答えのある範囲だけを残して、ほかを薄く・暗くします。回答は1話3回まで。</span>
+        <span class="en">Stuck? Hints come in two steps: first a short clue, then the answer area is narrowed down while the rest is dimmed. You get three tries per story.</span>
       </div>
     </div>
     <div class="feature-card">
@@ -364,15 +389,12 @@ document.addEventListener('DOMContentLoaded', function() {
         <img class="reduced-motion-img" src="videos/hp_81_poster.jpg" alt="赤い落ち葉が舞う">
       </div>
     </div>
-    <div class="feature-card">
-      <div class="feature-title"><span class="ja">新しい話の追加配信</span><span class="en">New Story Delivery</span></div>
-      <div class="feature-text">
-        <span class="ja">新しい話を「集」としてアプリ内で追加できるようになりました。Wi-Fi 接続時は自動で受け取ります。はじめの100話は通信なしで読めます。</span>
-        <span class="en">New stories are now delivered as collections directly in the app. They're received automatically on Wi-Fi. The first 100 stories are available offline.</span>
-      </div>
+    <div class="feature-card ja">
+      <div class="feature-title">新しい話の追加配信</div>
+      <div class="feature-text">新しい話を「集」としてアプリ内で追加できるようになりました。Wi-Fi 接続時は自動で受け取ります。はじめの100話は通信なしで読めます。</div>
     </div>
     <div class="feature-card">
-      <div class="feature-title"><span class="ja">130話収録 · 5テーマ</span><span class="en">130 Stories · 5 Themes</span></div>
+      <div class="feature-title"><span class="ja">145話収録 · 5テーマ</span><span class="en">100 Stories · 5 Themes</span></div>
       <div class="feature-text">
         <span class="ja">日常・学校・家族・仕事・都市伝説。短い話を1〜2分で読んで、おかしな所をタップで指摘。正解すると挿絵が変わり、解説で怖さの正体が分かります。</span>
         <span class="en">Daily life, school, family, work, urban legends. Read each short story in 1–2 minutes, then tap the oddity. Get it right and the illustration changes — the explanation reveals the true horror.</span>
@@ -396,6 +418,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <span class="ja">公式SNS</span>
     <span class="en">Official Accounts</span>
   </div>
+  <p class="en" style="font-size:12px;color:#8a7a80;margin:-12px 0 14px;">These channels are in Japanese.</p>
   <div class="sns-list">
     <a href="https://www.youtube.com/@kowakaru_official" class="sns-item" target="_blank" rel="noopener noreferrer">
       <div class="sns-icon yt"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
