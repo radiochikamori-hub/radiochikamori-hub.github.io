@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コワカル 実況・配信のガイド / Scary Stories: Kowakaru — Guide for Creators</title>
+<meta name="description" content="意味が分かると怖い話アプリ「コワカル」のゲーム実況・配信・動画投稿のガイド。許可なしで歓迎です。">
+<meta property="og:title" content="コワカル 実況・配信のガイド">
+<meta property="og:description" content="ゲーム実況・配信・動画への投稿は、許可なしで歓迎です。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quietstudio.net/kowakaru/creators.html">
+<meta property="og:image" content="https://quietstudio.net/kowakaru/images/banner_ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 2026-12-09 コワカル アプリ側（PL）が用意。言語: ?lang=en / ?lang=ja、指定なしはブラウザの言語。 -->
+<style>
+  :root { --bg:#141011; --panel:#1f1819; --text:#eee3e4; --muted:#b8a9ab; --accent:#c0394a; --line:#3a2b2d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; line-height:1.75; }
+  .draft { background:#5a1a22; color:#fff; padding:8px 16px; font-size:14px; text-align:center; }
+  header { max-width:880px; margin:0 auto; padding:28px 20px 8px; display:flex; gap:18px; align-items:center; }
+  header img { width:84px; height:84px; border-radius:18px; }
+  header h1 { font-size:24px; margin:0; line-height:1.4; }
+  header p { margin:4px 0 0; color:var(--muted); }
+  .lang { max-width:880px; margin:0 auto; padding:0 20px; text-align:right; }
+  .lang button { background:none; border:1px solid var(--line); color:var(--text); padding:4px 12px; border-radius:6px; cursor:pointer; }
+  .lang button[aria-pressed="true"] { border-color:var(--accent); color:#fff; background:#3a1a1f; }
+  main { max-width:880px; margin:0 auto; padding:0 20px 60px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin:18px 0; }
+  h2 { font-size:19px; margin:0 0 10px; border-left:4px solid var(--accent); padding-left:10px; }
+  h3 { font-size:16px; margin:16px 0 6px; }
+  .ok { color:#8fd19e; font-weight:bold; }
+  .ng { color:#ff8a8a; font-weight:bold; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:normal; white-space:nowrap; }
+  .stories { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+  .story { border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .story b { font-size:15px; }
+  .story small { color:var(--muted); display:block; }
+  .assets { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; }
+  .asset { border:1px solid var(--line); border-radius:10px; padding:8px; font-size:13px; }
+  .asset img { width:100%; height:140px; object-fit:contain; background:#000; border-radius:6px; }
+  code, .box { background:#0d0a0a; border:1px solid var(--line); border-radius:6px; padding:2px 6px; font-size:14px; }
+  .box { display:block; padding:10px 12px; white-space:pre-wrap; margin:6px 0; }
+  .note { color:var(--muted); font-size:14px; }
+  [data-l="en"] { display:none; }
+  body.en [data-l="ja"] { display:none; }
+  body.en [data-l="en"] { display:revert; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="images/icon_512.png" alt="">
+  <div>
+    <h1><span data-l="ja">コワカル 実況・配信のガイド</span><span data-l="en">Scary Stories: Kowakaru — Guide for Creators</span></h1>
+    <p><span data-l="ja">ゲーム実況・配信・動画への投稿は、許可なしで歓迎です。</span><span data-l="en">Let's plays, streams, and videos are welcome. No permission needed.</span></p>
+  </div>
+</header>
+<div class="lang">
+  <button type="button" id="bja" onclick="setLang('ja')">日本語</button>
+  <button type="button" id="ben" onclick="setLang('en')">English</button>
+</div>
+
+<main>
+
+<!-- 1. 紹介 -->
+<section>
+  <h2><span data-l="ja">どんなアプリ？</span><span data-l="en">What is it?</span></h2>
+  <p data-l="ja">
+    短い「意味が分かると怖い話」を読んで、話と合わない一文、または挿絵のおかしな一点をタップして当てる、読み物の謎解きです。
+    当てると挿絵が「変化した絵」に切り替わり、解説で怖さの正体が分かります。1 話 1〜2 分。はじめから 100 話、追加の集で 145 話（2026 年 12 月）。無料（広告あり）・Android と iPhone。
+  </p>
+  <p data-l="en">
+    A horror puzzle game of short scary stories with a twist. Read a story, then tap the one sentence, or the one spot in the picture, that doesn't fit.
+    Get it right and the picture changes, and the explanation reveals what was really going on. Each story takes a minute or two. 100 stories in English. Free with ads, on Android and iPhone.
+  </p>
+  <p>
+    <span data-l="ja">ストア: </span><span data-l="en">Stores: </span>
+    <a href="https://play.google.com/store/apps/details?id=net.quietstudio.kowakaru" style="color:#ffb3bc">Google Play</a> ・
+    <a href="https://apps.apple.com/app/id6838242958" style="color:#ffb3bc">App Store</a>
+  </p>
+  <p class="note" data-l="ja">配信の国: 日本・米国・カナダ・オーストラリア・ニュージーランド（2026 年 12 月）。</p>
+  <p class="note" data-l="en">Available in Japan, the US, Canada, Australia, and New Zealand (as of December 2026).</p>
+</section>
+
+<!-- 2. 遊び方 -->
+<section>
+  <h2><span data-l="ja">遊び方（配信で見せやすい流れ）</span><span data-l="en">How it plays on stream</span></h2>
+  <ol data-l="ja">
+    <li>挿絵と本文を読む（読み上げると 40〜60 秒ほど）。</li>
+    <li>「おかしな所」を探す。ここで止めて、視聴者・コメント欄に考えてもらうのがおすすめです。</li>
+    <li>一文か、挿絵の一点をタップして「これだ！」。当たると挿絵が変わり、解説が出ます。</li>
+    <li>回答は 1 話 3 回。迷ったら動画広告を見てヒント（2 段）。</li>
+  </ol>
+  <ol data-l="en">
+    <li>Read the story and look at the picture (about 40–60 seconds read aloud).</li>
+    <li>Look for what's wrong. A good moment to pause and let chat guess.</li>
+    <li>Tap the sentence or the spot and press "This is it!". If you're right, the picture changes and the explanation appears.</li>
+    <li>Three tries per story. Stuck? Watch a video ad for a hint (two levels).</li>
+  </ol>
+  <h3><span data-l="ja">配信の前に知っておくと便利な事</span><span data-l="en">Good to know before you go live</span></h3>
+  <ul data-l="ja">
+    <li>自分で当てると、<b>短い悲鳴の効果音</b>が鳴ります。答えの画面では、画面の縁に<b>血しぶきの演出</b>が出ます（人物には付きません）。音は 設定 → 効果音 で切れます。</li>
+    <li>BGM は初めは「切」です（設定で入れられます）。</li>
+    <li>流血・遺体の損壊・拷問・性的な内容はありません。死や事件をほのめかす話はあります。</li>
+    <li>英語版（端末の言語が英語）は No.1 から 1 話ずつ開きます。日本語版ははじめの 100 話がすべて開いています。表示の言語は 設定 で切り替えられます。</li>
+  </ul>
+  <ul data-l="en">
+    <li>When you solve a story yourself, a <b>short scream</b> plays, and the answer screen shows a <b>blood-splatter effect</b> at the screen edges (never on people). You can turn sound effects off in Settings.</li>
+    <li>Background music is off by default (you can turn it on in Settings).</li>
+    <li>No gore, torture, or sexual content. Some stories hint at death or crime.</li>
+    <li>In English, stories unlock one at a time, starting from No. 1. You can switch the display language between English and Japanese in Settings.</li>
+  </ul>
+</section>
+
+<!-- 3. おすすめの話 -->
+<section>
+  <h2><span data-l="ja">配信で伝わりやすい話（挿絵で当てる話）</span><span data-l="en">Stories that work well on video (picture puzzles)</span></h2>
+  <p class="note" data-l="ja">絵 1 枚を映せば視聴者も一緒に探せる話を選びました。答えはここには書きません。番号は日本語版／英語版の No.。</p>
+  <p class="note" data-l="en">These are picture puzzles: show the picture and your viewers can search along with you. No answers here. Numbers are the story No. in English / Japanese.</p>
+  <div class="stories">
+    <div class="story">
+      <b data-l="ja">見送り</b><b data-l="en">Seeing Me Off</b>
+      <small data-l="ja">日常・No.4 ／ 英語 No.1</small><small data-l="en">Everyday · EN No. 1 / JA No. 4</small>
+      <span data-l="ja">冬の朝のバス停。ヒント 1 つで気づける人が多く、コメント欄で答え合わせが盛り上がりやすい。</span>
+      <span data-l="en">A winter morning at the bus stop. Many people get it with one hint, so it's great for chat guesses. It's also the very first story in English.</span>
+    </div>
+    <div class="story">
+      <b data-l="ja">岬の灯台</b><b data-l="en">The Lighthouse on the Cape</b>
+      <small data-l="ja">仕事・No.11 ／ 英語 No.3</small><small data-l="en">Work · EN No. 3 / JA No. 11</small>
+      <span data-l="ja">絵の中の大きな物が答えにつながるので、スマホの小さな画面でも見やすい。</span>
+      <span data-l="en">The key detail is big and easy to see, even on a phone screen.</span>
+    </div>
+    <div class="story">
+      <b data-l="ja">引退の日</b><b data-l="en">Last Day on the Team</b>
+      <small data-l="ja">学校・No.9 ／ 英語 No.5</small><small data-l="en">School · EN No. 5 / JA No. 9</small>
+      <span data-l="ja">部活の集合写真。人が多く、みんなで探す「間違い探し」の形になる。拡大して見せると伝わりやすい。</span>
+      <span data-l="en">A team photo full of people. It turns into a group "spot the difference" hunt. Zoom in when you show it.</span>
+    </div>
+    <div class="story">
+      <b data-l="ja">坂の六地蔵</b><b data-l="en">The Six Jizo on the Hill</b>
+      <small data-l="ja">都市伝説・No.7 ／ 英語 No.7</small><small data-l="en">Urban legend · EN No. 7 / JA No. 7</small>
+      <span data-l="ja">「何体ある？」と数えさせる形。視聴者が数をコメントしやすい。</span>
+      <span data-l="en">A counting puzzle. Easy for viewers to shout out a number in chat.</span>
+    </div>
+    <div class="story">
+      <b data-l="ja">ゴミ出しの朝</b><b data-l="en">Trash Day Morning</b>
+      <small data-l="ja">日常・No.55 ／ 英語 No.26</small><small data-l="en">Everyday · EN No. 26 / JA No. 55</small>
+      <span data-l="ja">本文がいちばん短い部類。答えの所は小さいので、拡大して見せると「うわっ」となる。</span>
+      <span data-l="en">One of the shortest stories. The detail is small, so zooming in gets a big reaction.</span>
+    </div>
+    <div class="story">
+      <b data-l="ja">試着室</b><b data-l="en">The Fitting Room</b>
+      <small data-l="ja">仕事・No.60 ／ 英語 No.36</small><small data-l="en">Work · EN No. 36 / JA No. 60</small>
+      <span data-l="ja">縦の画面でも違いが一目で分かる。答えの絵で、もう一段怖くなる。</span>
+      <span data-l="en">The difference is clear even in a vertical video, and the answer picture adds a second scare.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 決まり -->
+<section>
+  <h2><span data-l="ja">配信・動画の決まり</span><span data-l="en">Guidelines</span></h2>
+  <table data-l="ja">
+    <tr><th>許可</th><td><span class="ok">要りません。</span>連絡もなしで使ってかまいません。</td></tr>
+    <tr><th>収益化</th><td><span class="ok">してかまいません。</span>（YouTube・Twitch・TikTok などの収益化・投げ銭・メンバー限定の公開を含む）</td></tr>
+    <tr><th>切り抜き・ショート</th><td><span class="ok">かまいません。</span>1 話だけのショートも歓迎です。</td></tr>
+    <tr><th>ネタバレ</th><td>答えを言ってかまいません。お願い: 答えの前に少し間を取る、サムネイルに答えの絵（変化した後の絵）を使わない、題名に答えを書かない。</td></tr>
+    <tr><th>入れてほしい物</th><td>概要欄などに、アプリ名「コワカル」とストアのリンク（下の「概要欄の例」）。</td></tr>
+    <tr><th>お願い</th><td>話は創作です。「実話」「本当にあった話」として紹介しないでください。暴言や誹謗中傷はお控えください。</td></tr>
+    <tr><th>しないでほしい事</th><td><span class="ng">次の事はご遠慮ください。</span><br>
+      ・アプリの挿絵・文章・音を、別の商品（グッズ・他のアプリやゲーム・本・NFT など）に使うこと<br>
+      ・話の本文と答えを、文字のまま一覧にしてサイトや SNS に載せること（動画の中で読み上げるのはかまいません）<br>
+      ・自分の作品のように見せること、公式のように名乗ること<br>
+      ・挿絵を画像生成 AI の学習の素材として集めること<br>
+      ・効果音を取り出して、素材として使ったり配ったりすること（一部は他社の素材です。遊んでいる画面の録画に入るのはかまいません）</td></tr>
+    <tr><th>挿絵について</th><td>挿絵は AI で作り、人が確かめています（ストアの説明にも書いています）。動画の概要欄に「挿絵: AI で作成」と書く必要はありませんが、書いていただいてもかまいません。</td></tr>
+    <tr><th>連絡</th><td>動画を出したら、<code>info@quietstudio.net</code> に教えてもらえると励みになります（任意です）。</td></tr>
+  </table>
+  <table data-l="en">
+    <tr><th>Permission</th><td><span class="ok">Not needed.</span> You don't have to contact us.</td></tr>
+    <tr><th>Monetization</th><td><span class="ok">Allowed.</span> Including ads, tips, and members-only videos on YouTube, Twitch, TikTok, and so on.</td></tr>
+    <tr><th>Clips &amp; Shorts</th><td><span class="ok">Allowed.</span> One-story Shorts are welcome.</td></tr>
+    <tr><th>Spoilers</th><td>You may reveal answers. We'd appreciate it if you give viewers a moment to guess first, and keep answers (and the changed "answer" picture) out of thumbnails and titles.</td></tr>
+    <tr><th>Please include</th><td>The app name "Scary Stories: Kowakaru" and a store link in your description (see the example below).</td></tr>
+    <tr><th>Please</th><td>All stories are fiction. Please don't present them as true stories. No hate speech or harassment, please.</td></tr>
+    <tr><th>Please don't</th><td><span class="ng">Please don't:</span><br>
+      - use the app's pictures, text, or sounds in other products (merch, other apps or games, books, NFTs, etc.)<br>
+      - post the story text and answers as a written list on websites or social media (reading stories aloud in your video is fine)<br>
+      - present the content as your own work, or claim to be official<br>
+      - collect the pictures to train image-generating AI<br>
+      - extract the sound effects to use or share as audio assets (some are licensed from a third party; having them in your gameplay recording is fine)</td></tr>
+    <tr><th>About the art</th><td>The illustrations are generated with AI and checked by a person (this is also stated on our store pages). You don't need to label your video as AI content because of our art, but you're welcome to mention it.</td></tr>
+    <tr><th>Let us know</th><td>Made a video? We'd love to hear about it at <code>info@quietstudio.net</code> (optional).</td></tr>
+  </table>
+  <h3><span data-l="ja">概要欄の例</span><span data-l="en">Description example</span></h3>
+  <span class="box" data-l="ja">ゲーム: コワカル（意味が分かると怖い話の謎解き）
+Android: https://play.google.com/store/apps/details?id=net.quietstudio.kowakaru
+iPhone: https://apps.apple.com/jp/app/id6838242958</span>
+  <span class="box" data-l="en">Game: Scary Stories: Kowakaru
+Android: https://play.google.com/store/apps/details?id=net.quietstudio.kowakaru
+iPhone: https://apps.apple.com/us/app/id6838242958</span>
+  <p class="note" data-l="ja">この決まりは予告なく変えることがあります。変えたときもさかのぼって動画を消してもらうことはしません（最終更新: 2026年12月10日）。</p>
+  <p class="note" data-l="en">We may update these guidelines. Videos made under an earlier version won't need to be taken down. (Last updated: December 10, 2026)</p>
+</section>
+
+<!-- 5. 素材 -->
+<section>
+  <h2><span data-l="ja">使える画像</span><span data-l="en">Images you can use</span></h2>
+  <p class="note" data-l="ja">サムネイル・配信の画面・概要欄に使ってかまいません（色や大きさの調整、切り抜きも可）。ロゴやアイコンの形を変えて別の物に見せることはご遠慮ください。</p>
+  <p class="note" data-l="en">Feel free to use these in thumbnails, stream overlays, and descriptions (resizing and cropping are fine). Please don't alter the logo or icon to look like something else.</p>
+  <div class="assets">
+    <div class="asset"><img src="images/icon_512.png" alt=""><span data-l="ja">アイコン 512×512 PNG</span><span data-l="en">App icon, 512×512 PNG</span></div>
+    <div class="asset"><img src="images/title_logo.png" alt=""><span data-l="ja">題字（縦・透過）480×1195 PNG</span><span data-l="en">Title logo (vertical, Japanese, transparent), 480×1195 PNG</span></div>
+    <div class="asset"><img src="images/key_art.webp" alt=""><span data-l="ja">キーアート 1080×2400 WebP</span><span data-l="en">Key art, 1080×2400 WebP</span></div>
+    <div class="asset" data-l="ja"><img src="images/banner_ja.png" alt="">横長の画像（日本語）1024×500 PNG</div>
+    <div class="asset" data-l="en"><img src="images/banner_en.png" alt="">Banner (English), 1024×500 PNG</div>
+    <div class="asset" data-l="ja"><img src="images/shot_ja_01.png" alt="">スクリーンショット 5 枚（日本語）1080×1920 PNG</div>
+    <div class="asset" data-l="en"><img src="images/shot_en_01.png" alt="">5 screenshots (English), 1080×1920 PNG</div>
+  </div>
+  <p data-l="ja"><a href="kowakaru_creator_assets.zip" style="color:#ffb3bc">画像をまとめてダウンロード（zip・日本語と英語）</a></p>
+  <p data-l="en"><a href="kowakaru_creator_assets.zip" style="color:#ffb3bc">Download all images (zip, English &amp; Japanese)</a></p>
+</section>
+
+<section>
+  <h2><span data-l="ja">お問い合わせ</span><span data-l="en">Contact</span></h2>
+  <p>Quiet Studio ・ <code>info@quietstudio.net</code> ・ <a href="https://quietstudio.net" style="color:#ffb3bc">quietstudio.net</a></p>
+</section>
+
+</main>
+<script>
+  function setLang(l){
+    document.body.classList.toggle('en', l==='en');
+    document.documentElement.lang = l;
+    document.getElementById('bja').setAttribute('aria-pressed', l!=='en');
+    document.getElementById('ben').setAttribute('aria-pressed', l==='en');
+  }
+  (function(){
+    var q = new URLSearchParams(location.search).get('lang');
+    var l = q || ((navigator.language||'').toLowerCase().indexOf('ja')===0 ? 'ja' : 'en');
+    setLang(l==='en' ? 'en' : 'ja');
+  })();
+</script>
+</body>
+</html>
