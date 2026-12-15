@@ -1,6 +1,9 @@
 # Google AdMob
 google.com, pub-6531674641126234, DIRECT, f08c47fec0942fa0
 
+# LY Ads Network (LY dashboard > App > app-ads.txt, 2026-12-15)
+fivecdm.com, 49325199, DIRECT
+
 # Unity Ads (Unity dashboard > Organization Settings > App-ads.txt, 2026-12-05)
 e-planning.net, 79ded3cfca3d3b78, RESELLER, c1ba615865ed87b2
 e-planning.net, 6a7f877127485fdb, RESELLER, c1ba615865ed87b2
